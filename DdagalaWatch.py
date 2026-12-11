@@ -1116,9 +1116,3 @@ elif page == "Audit Trail":
     show_table(log, "No audit events recorded yet.")
     st.warning("The operator name is a demo field, not secure authentication. A production version needs authenticated accounts, server-enforced roles and protected audit storage.")
 
-# -------------------------------- FOOTER ------------------------------------
-st.markdown(
-    '<div class="footer-note">DdagalaWatch · Academic prototype · Synthetic demonstration data only · '
-    'Confirm facility rules, approval procedures and expiry-date interpretation before operational use.</div>',
-    unsafe_allow_html=True,
-)
