@@ -1,45 +1,48 @@
 # DdagalaWatch
 
-**DdagalaWatch** is a Drug Expiry Alert and Inventory Management System developed as an academic prototype.
+**Drug Expiry Alert and Inventory Management System** — an academic prototype for batch-level medicine inventory monitoring.
 
 ## Features
-- Medicine and supplier catalogue
-- Batch-level inventory with expiry dates and locations
-- Stock receipts and FEFO-based stock issuing
-- Expiry alerts (0–30, 31–60, 61–90 days and expired)
-- Low-stock alerts using reorder levels
-- Quarantine and recall status
-- Stock, expiry and transaction reports (CSV export)
+
+- Medicine catalogue and supplier directory
+- Batch-level stock records with expiry dates and storage locations
+- Stock receipt recording and transaction history
+- FEFO (First Expiry, First Out) issue preview and confirmation
+- Expiry alerts for expired, 0–30 day, 31–60 day and 61–90 day windows
+- Low-stock monitoring against reorder levels
+- Quarantine and recall status tracking
+- Stock, expiry and transaction reports with CSV downloads
 - Basic audit trail
-- SQLite database with synthetic demonstration records
 
 ## Run locally
+
 1. Install Python 3.10 or later.
-2. Open a terminal in this folder.
-3. Run:
+2. Install dependencies:
+
    ```bash
    pip install -r requirements.txt
+   ```
+
+3. Run the application:
+
+   ```bash
    streamlit run DdagalaWatch.py
    ```
-4. Open the local URL shown in the terminal.
 
-## Deploy
-Push this folder to the GitHub repository **DdagalaWatch**. On https://share.streamlit.io:
-1. Sign in with GitHub.
-2. Choose **Create app**.
-3. Select repository `DdagalaWatch`, branch `main`, and main file `DdagalaWatch.py`.
-4. Deploy.
+The application creates `ddagalawatch.db` in the project folder and inserts synthetic demonstration records when the database is first created.
 
-## Important limitations
-This is a student academic prototype, not a production-ready hospital system. It uses a demo username rather than secure authentication and role enforcement. SQLite storage on a hosted free app may not be durable across restarts or redeployments. Use synthetic data only. A real hospital deployment needs secure authentication, properly enforced role permissions, persistent managed database storage, backups, privacy and security review, and institutional approval.
+## Deploy on Streamlit Community Cloud
 
-## Project context
-DdagalaWatch is designed around batch tracking, stock movement recording, expiry monitoring, FEFO recommendations, low-stock identification, reporting and auditability.
+- Repository: `Hils-tech/DdagalaWatch`
+- Branch: `main`
+- Main file path: `DdagalaWatch.py`
 
-## Visual theme
-- Deep navy: `#142B4A`
-- Blue: `#1F5A94`
-- Orange: `#F28C28`
-- Alert red: `#D94841`
-- Light background: `#F4F7FB`
-- Font: Streamlit sans-serif theme default
+The `.streamlit/config.toml` file defines the light theme and chart palette. Keep the `.streamlit` folder at the repository root when uploading it.
+
+## Important prototype limitations
+
+- Use synthetic demonstration data only. Do not enter patient data or confidential facility records.
+- The operator field is a demo username, not secure authentication or role-based access control.
+- SQLite storage on Streamlit Community Cloud is not a durable production database and may not persist across app restarts or redeployments.
+- This prototype demonstrates inventory and expiry workflows; it is not validated for clinical or production deployment.
+- A production implementation would need persistent managed database storage, authentication, role permissions, backup and recovery, secure audit storage, and facility approval.

@@ -123,498 +123,655 @@ def expiry_label(d):
 
 init_db()
 
-st.markdown("""
+# Visual system: calm, modern health-tech interface with clear status colours.
+st.markdown(r"""
 <style>
 :root {
-    --navy: #142B4A;
-    --navy-deep: #0D1F36;
-    --blue: #1F5A94;
-    --blue-bright: #2878B8;
-    --orange: #F28C28;
-    --orange-dark: #D97706;
-    --red: #D94841;
-    --green: #198754;
-    --page: #F4F7FB;
+    --ink: #183A37;
+    --brand: #28766E;
+    --brand-dark: #1B5B55;
+    --brand-soft: #EAF4F1;
+    --gold: #C69A62;
+    --page: #F4F7F5;
     --surface: #FFFFFF;
-    --line: #DCE5EF;
-    --muted: #64748B;
+    --line: #E1E9E5;
+    --muted: #6A7E78;
+    --red: #C85D59;
+    --amber: #C78B36;
+    --green: #39846D;
 }
 
-/* Overall application */
-.stApp {
-    background: var(--page);
-    color: var(--navy);
+html, body, .stApp, [data-testid="stAppViewContainer"] {
+    background: var(--page) !important;
+    color: var(--ink) !important;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
-[data-testid="stHeader"] {
-    background: rgba(244,247,251,0.96);
-}
+[data-testid="stHeader"] { background: rgba(244,247,245,.94) !important; }
+[data-testid="stToolbar"] { right: 1rem; }
 .block-container {
-    padding-top: 1.5rem;
-    padding-bottom: 2.5rem;
-    max-width: 1500px;
-}
-h1, h2, h3, h4 {
-    color: var(--navy) !important;
-    font-weight: 750 !important;
-}
-p, label, .stMarkdown, [data-testid="stCaptionContainer"] {
-    color: inherit;
-}
-[data-testid="stCaptionContainer"] {
-    color: var(--muted) !important;
+    max-width: 1460px !important;
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 2.4rem !important;
+    padding-right: 2.4rem !important;
 }
 
-/* Sidebar and navigation */
+/* Main type */
+h1, h2, h3, h4, p, label { color: var(--ink); }
+h1, h2, h3, h4 { letter-spacing: -0.025em; }
+h1 { font-size: 2.2rem !important; font-weight: 760 !important; }
+h2 { font-size: 1.55rem !important; font-weight: 730 !important; }
+h3 { font-size: 1.18rem !important; font-weight: 700 !important; }
+p { line-height: 1.55; }
+[data-testid="stCaptionContainer"] p { color: var(--muted) !important; }
+
+/* Sidebar brand and navigation */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
-    border-right: 3px solid var(--orange);
+    background: linear-gradient(180deg, #173F3B 0%, #123431 100%) !important;
+    border-right: 1px solid rgba(255,255,255,.08) !important;
 }
-[data-testid="stSidebar"] * {
-    color: #FFFFFF;
-}
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3,
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label,
-[data-testid="stSidebar"] span {
-    color: #FFFFFF !important;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] > label {
-    color: #F8FAFC !important;
-    font-weight: 700;
-}
+[data-testid="stSidebar"] * { color: #F5FAF8; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: #B9D0C9 !important; }
+.brand-lockup { display:flex; align-items:center; gap:12px; padding: 9px 4px 20px; }
+.brand-symbol { width:42px; height:42px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:#DDEFE9; color:#1B5B55; font-weight:850; font-size:17px; letter-spacing:-1px; }
+.brand-name { color:#FFFFFF; font-size:19px; font-weight:780; letter-spacing:-.4px; }
+.brand-tagline { color:#B9D0C9; font-size:11px; margin-top:2px; }
+.sidebar-kicker { color:#A8C9BF; font-size:10px; letter-spacing:1.6px; font-weight:800; margin: 14px 0 8px; }
+[data-testid="stSidebar"] [data-testid="stRadio"] > label { display:none; }
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] { gap:5px; }
 [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label {
-    background: rgba(255,255,255,0.055);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 8px;
-    padding: 7px 10px;
-    margin: 3px 0;
+    border-radius:10px !important;
+    padding:8px 11px !important;
+    border:1px solid transparent !important;
+    background:transparent !important;
+    transition: all .15s ease;
 }
 [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:hover {
-    background: rgba(242,140,40,0.22);
-    border-color: var(--orange);
+    background:rgba(255,255,255,.09) !important;
+    border-color:rgba(255,255,255,.08) !important;
 }
-[data-testid="stSidebar"] [data-testid="stTextInput"] input {
-    background: #FFFFFF;
-    color: var(--navy) !important;
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label[data-checked="true"] {
+    background:rgba(220,241,233,.16) !important;
+    border-color:rgba(220,241,233,.2) !important;
 }
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label p { color:#F5FAF8 !important; font-weight:650 !important; }
+[data-testid="stSidebar"] input {
+    background:#F7FBF9 !important;
+    color:#183A37 !important;
+    -webkit-text-fill-color:#183A37 !important;
+    border-radius:8px !important;
+}
+[data-testid="stSidebar"] [data-testid="stAlert"] { background:rgba(255,255,255,.08) !important; border:1px solid rgba(255,255,255,.14) !important; }
+.sidebar-foot { border-top:1px solid rgba(255,255,255,.14); margin-top:20px; padding-top:14px; color:#B9D0C9; font-size:11px; line-height:1.7; }
 
-/* Metric cards */
-div[data-testid="stMetric"] {
-    background: var(--surface);
-    padding: 18px 18px 16px;
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--orange);
-    border-radius: 13px;
-    box-shadow: 0 3px 12px rgba(20,43,74,0.06);
+/* Page header */
+.page-heading {
+    background: linear-gradient(115deg, #FFFFFF 0%, #F0F7F4 100%);
+    border:1px solid var(--line);
+    border-left:5px solid var(--brand);
+    border-radius:16px;
+    padding:22px 26px 20px;
+    margin: 0 0 24px 0;
+    box-shadow:0 5px 18px rgba(24,58,55,.035);
 }
-div[data-testid="stMetric"] label {
-    color: var(--muted) !important;
-    font-weight: 650;
+.page-eyebrow { color:var(--brand); font-size:10px; font-weight:850; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:7px; }
+.page-title { color:var(--ink); font-weight:790; font-size:29px; line-height:1.18; letter-spacing:-1px; margin:0; }
+.page-description { color:var(--muted); font-size:14px; margin:7px 0 0 0; }
+.section-intro { color:var(--muted); font-size:13px; margin-top:-5px; margin-bottom:14px; }
+
+/* KPI cards */
+.kpi-card {
+    background:#FFFFFF;
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:17px 18px 16px;
+    min-height:122px;
+    box-shadow:0 5px 16px rgba(24,58,55,.045);
+    position:relative;
+    overflow:hidden;
 }
-div[data-testid="stMetric"] [data-testid="stMetricValue"] {
-    color: var(--navy) !important;
-    font-weight: 800;
+.kpi-card:after { content:""; position:absolute; top:0; left:0; width:100%; height:4px; background:var(--kpi-color, var(--brand)); }
+.kpi-label { color:var(--muted); font-size:12px; font-weight:650; margin-bottom:11px; }
+.kpi-value { color:var(--ink); font-size:31px; line-height:1; font-weight:820; letter-spacing:-1px; }
+.kpi-note { color:#82918C; font-size:11px; margin-top:9px; }
+
+/* Widgets: keep every input readable in the light interface */
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
+[data-testid="stWidgetLabel"] p, [data-testid="stForm"] label,
+[data-testid="stForm"] [data-testid="stWidgetLabel"] *,
+.stTextInput label, .stTextArea label, .stNumberInput label,
+.stDateInput label, .stSelectbox label, .stMultiSelect label,
+.stRadio label, .stCheckbox label, .stSlider label {
+    color:#29413D !important;
+    -webkit-text-fill-color:#29413D !important;
+    opacity:1 !important;
+    font-weight:650 !important;
 }
+[data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
+[data-testid="stDateInput"] input, [data-testid="stTextArea"] textarea,
+[data-baseweb="input"] input, [data-baseweb="textarea"] textarea {
+    background:#FFFFFF !important;
+    color:#213B37 !important;
+    -webkit-text-fill-color:#213B37 !important;
+    caret-color:#213B37 !important;
+    border:1px solid #C8D7D1 !important;
+    border-radius:9px !important;
+    min-height:42px;
+}
+[data-testid="stTextInput"] input::placeholder, [data-testid="stTextArea"] textarea::placeholder { color:#82918C !important; opacity:1 !important; }
+[data-testid="stTextInput"] input:focus, [data-testid="stNumberInput"] input:focus,
+[data-testid="stDateInput"] input:focus, [data-testid="stTextArea"] textarea:focus {
+    border-color:var(--brand) !important;
+    box-shadow:0 0 0 2px rgba(40,118,110,.12) !important;
+}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+    background:#FFFFFF !important; color:#213B37 !important;
+    border:1px solid #C8D7D1 !important; border-radius:9px !important; min-height:42px;
+}
+[data-testid="stSelectbox"] [role="combobox"], [data-testid="stSelectbox"] [role="combobox"] *,
+[data-testid="stMultiSelect"] [role="combobox"], [data-testid="stMultiSelect"] [role="combobox"] * {
+    color:#213B37 !important; -webkit-text-fill-color:#213B37 !important;
+}
+[data-baseweb="popover"], [data-baseweb="menu"], [role="listbox"], [role="option"] { background:#FFFFFF !important; color:#213B37 !important; }
+[role="option"]:hover { background:#EAF4F1 !important; }
 
 /* Buttons */
-div.stButton > button,
-div.stFormSubmitButton > button,
-div[data-testid="stDownloadButton"] > button {
-    background: var(--orange);
-    color: #FFFFFF !important;
-    border: 1px solid var(--orange);
-    border-radius: 9px;
-    font-weight: 700;
-    min-height: 2.55rem;
-    transition: all 0.15s ease-in-out;
+div.stButton > button, div.stFormSubmitButton > button, div[data-testid="stDownloadButton"] > button {
+    background:var(--brand) !important;
+    color:#FFFFFF !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+    border:1px solid var(--brand) !important;
+    border-radius:9px !important;
+    font-weight:720 !important;
+    min-height:41px !important;
+    padding:0 17px !important;
+    transition:all .15s ease;
 }
-div.stButton > button:hover,
-div.stFormSubmitButton > button:hover,
-div[data-testid="stDownloadButton"] > button:hover {
-    background: var(--orange-dark);
-    border-color: var(--orange-dark);
-    color: #FFFFFF !important;
-}
-div.stButton > button:focus,
-div.stFormSubmitButton > button:focus {
-    box-shadow: 0 0 0 3px rgba(242,140,40,0.22);
-}
+div.stButton > button:hover, div.stFormSubmitButton > button:hover,
+div[data-testid="stDownloadButton"] > button:hover { background:var(--brand-dark) !important; border-color:var(--brand-dark) !important; }
+div.stButton > button:focus, div.stFormSubmitButton > button:focus { box-shadow:0 0 0 3px rgba(40,118,110,.18) !important; }
 
-/* Form controls */
-[data-testid="stTextInput"] input,
-[data-testid="stNumberInput"] input,
-[data-testid="stDateInput"] input,
-[data-testid="stTextArea"] textarea,
-[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-[data-testid="stMultiSelect"] div[data-baseweb="select"] > div {
-    background: #FFFFFF;
-    color: var(--navy);
-    border-color: #C7D4E2;
-    border-radius: 8px;
+/* Containers, forms, tabs, tables and alerts */
+[data-testid="stVerticalBlockBorderWrapper"] > div,
+[data-testid="stForm"], [data-testid="stExpander"] {
+    border-color:var(--line) !important;
+    border-radius:13px !important;
 }
-[data-testid="stTextInput"] input:focus,
-[data-testid="stNumberInput"] input:focus,
-[data-testid="stTextArea"] textarea:focus {
-    border-color: var(--orange);
-    box-shadow: 0 0 0 1px var(--orange);
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {
+    color:var(--ink) !important; -webkit-text-fill-color:var(--ink) !important; font-weight:720 !important;
 }
-[data-testid="stCheckbox"] label,
-[data-testid="stRadio"] label {
-    color: var(--navy);
+button[data-baseweb="tab"] { color:#536B65 !important; font-weight:680 !important; }
+button[data-baseweb="tab"][aria-selected="true"] { color:var(--brand) !important; }
+div[data-baseweb="tab-highlight"] { background:var(--brand) !important; }
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+    border:1px solid var(--line) !important; border-radius:11px !important; overflow:hidden !important; background:#FFFFFF !important;
 }
+[data-testid="stPlotlyChart"], [data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"] {
+    background:#FFFFFF !important; border:1px solid var(--line) !important; border-radius:13px !important; padding:8px !important;
+}
+[data-testid="stAlert"] { border-radius:10px !important; border-left-width:4px !important; }
+hr { border-color:var(--line) !important; }
+a { color:var(--brand) !important; }
 
-/* Expanders, tabs and containers */
-[data-testid="stExpander"] {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: 11px;
-}
-[data-testid="stExpander"] summary {
-    color: var(--navy);
-    font-weight: 700;
-}
-button[data-baseweb="tab"] {
-    color: var(--navy);
-    font-weight: 700;
-}
-button[data-baseweb="tab"][aria-selected="true"] {
-    color: var(--orange-dark);
-}
-div[data-baseweb="tab-highlight"] {
-    background: var(--orange);
-}
-
-/* Tables and charts */
-[data-testid="stDataFrame"],
-[data-testid="stTable"] {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-    background: #FFFFFF;
-}
-[data-testid="stDataFrame"] [role="columnheader"] {
-    background: var(--navy);
-    color: #FFFFFF;
-}
-[data-testid="stPlotlyChart"],
-[data-testid="stVegaLiteChart"] {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 8px;
-}
-
-/* Alerts */
-[data-testid="stAlert"] {
-    border-radius: 10px;
-    border-left-width: 5px;
-}
-[data-testid="stAlert"][kind="error"] {
-    border-left-color: var(--red);
-}
-[data-testid="stAlert"][kind="warning"] {
-    border-left-color: var(--orange);
-}
-[data-testid="stAlert"][kind="success"] {
-    border-left-color: var(--green);
-}
-[data-testid="stAlert"][kind="info"] {
-    border-left-color: var(--blue);
-}
-
-/* Dividers and links */
-hr {
-    border-color: var(--line);
-}
-a {
-    color: var(--blue-bright) !important;
-    font-weight: 600;
-}
-a:hover {
-    color: var(--orange-dark) !important;
-}
-
-/* Sidebar informational panel */
-[data-testid="stSidebar"] [data-testid="stAlert"] {
-    background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.20);
+@media (max-width: 900px) {
+    .block-container { padding-left:1rem !important; padding-right:1rem !important; }
+    .page-heading { padding:18px; }
+    .page-title { font-size:24px; }
 }
 </style>
 """, unsafe_allow_html=True)
 
-st.sidebar.title("💊 DdagalaWatch")
-st.sidebar.caption("Drug Expiry Alert & Inventory Management")
-page = st.sidebar.radio("NAVIGATION", [
-    "Dashboard", "Medicines", "Suppliers", "Batch Inventory",
-    "Receive Stock", "Issue Stock (FEFO)", "Alerts", "Reports", "Audit Trail"
-])
-username = st.sidebar.text_input("Demo user", "Administrator")
-st.sidebar.info("Academic demonstration prototype • Synthetic sample data")
 
-st.title("DdagalaWatch")
-st.caption("Drug Expiry Alert and Inventory Management System")
+def page_header(title, description, eyebrow="DAGALAWATCH WORKSPACE"):
+    st.markdown(
+        f'<div class="page-heading"><div class="page-eyebrow">{eyebrow}</div>'
+        f'<div class="page-title">{title}</div><div class="page-description">{description}</div></div>',
+        unsafe_allow_html=True,
+    )
 
+
+def section_title(title, description=None):
+    st.markdown(f"### {title}")
+    if description:
+        st.markdown(f'<div class="section-intro">{description}</div>', unsafe_allow_html=True)
+
+
+def kpi_card(label, value, note, color="#28766E"):
+    st.markdown(
+        f'<div class="kpi-card" style="--kpi-color:{color}">'
+        f'<div class="kpi-label">{label}</div><div class="kpi-value">{value}</div>'
+        f'<div class="kpi-note">{note}</div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def table_or_empty(frame, empty_message="No records to display yet.", height=None):
+    if frame is None or frame.empty:
+        st.info(empty_message)
+    else:
+        kwargs = {"use_container_width": True, "hide_index": True}
+        if height:
+            kwargs["height"] = height
+        st.dataframe(frame, **kwargs)
+
+
+# Navigation is intentionally plain-language so a first-time user can find tasks quickly.
+NAV_ITEMS = [
+    "Overview", "Medicine catalogue", "Suppliers", "Batch inventory",
+    "Receive stock", "Issue stock (FEFO)", "Expiry & stock alerts", "Reports", "Audit trail"
+]
+NAV_LABELS = {
+    "Overview": "⌂   Overview",
+    "Medicine catalogue": "✚   Medicine catalogue",
+    "Suppliers": "▤   Suppliers",
+    "Batch inventory": "▦   Batch inventory",
+    "Receive stock": "↓   Receive stock",
+    "Issue stock (FEFO)": "↑   Issue stock (FEFO)",
+    "Expiry & stock alerts": "⚑   Expiry & stock alerts",
+    "Reports": "▥   Reports",
+    "Audit trail": "◷   Audit trail",
+}
+
+st.sidebar.markdown(
+    '<div class="brand-lockup"><div class="brand-symbol">DW</div><div>'
+    '<div class="brand-name">DdagalaWatch</div><div class="brand-tagline">MEDICINE INVENTORY, MADE CLEAR</div></div></div>',
+    unsafe_allow_html=True,
+)
+st.sidebar.markdown('<div class="sidebar-kicker">WORKSPACE</div>', unsafe_allow_html=True)
+page = st.sidebar.radio("Navigation", NAV_ITEMS, format_func=lambda item: NAV_LABELS[item], label_visibility="collapsed", key="navigation")
+st.sidebar.markdown('<div class="sidebar-kicker">SESSION</div>', unsafe_allow_html=True)
+username = st.sidebar.text_input("Demo operator", "Administrator", label_visibility="collapsed", placeholder="Operator name")
+st.sidebar.markdown(
+    '<div class="sidebar-foot">DEMO ENVIRONMENT<br>Sample records are provided for academic demonstration. '
+    'Do not enter real patient or confidential facility data.</div>',
+    unsafe_allow_html=True,
+)
+
+# Load current data once for the selected page.
 inv = inventory_df()
 meds = medicines_df()
-total_units = int(inv["quantity"].sum()) if not inv.empty else 0
-expired_units = int(inv.loc[inv.apply(lambda r: days_left(r["expiry_date"]) < 0, axis=1), "quantity"].sum()) if not inv.empty else 0
-near_units = int(inv.loc[inv.apply(lambda r: 0 <= days_left(r["expiry_date"]) <= 90, axis=1), "quantity"].sum()) if not inv.empty else 0
 
-if page == "Dashboard":
-    st.subheader("Inventory overview")
-    c1,c2,c3,c4 = st.columns(4)
-    c1.metric("Registered medicines", len(meds))
-    c2.metric("Total stock units", f"{total_units:,}")
-    c3.metric("Near expiry (≤90 days)", f"{near_units:,}")
-    c4.metric("Expired stock units", f"{expired_units:,}")
-    st.divider()
-    left,right = st.columns([1.35,1])
+if not inv.empty:
+    inv = inv.copy()
+    inv["days_to_expiry"] = inv["expiry_date"].apply(days_left)
+    inv["expiry_status"] = inv["days_to_expiry"].apply(expiry_label)
+    inv["expiry_date_display"] = pd.to_datetime(inv["expiry_date"]).dt.strftime("%d %b %Y")
+else:
+    inv["days_to_expiry"] = pd.Series(dtype="int64")
+    inv["expiry_status"] = pd.Series(dtype="object")
+    inv["expiry_date_display"] = pd.Series(dtype="object")
+
+all_units = int(inv["quantity"].sum()) if not inv.empty else 0
+expired_units = int(inv.loc[inv["days_to_expiry"] < 0, "quantity"].sum()) if not inv.empty else 0
+near_units = int(inv.loc[inv["days_to_expiry"].between(0, 90), "quantity"].sum()) if not inv.empty else 0
+quarantined_units = int(inv.loc[inv["status"].isin(["Quarantined", "Recalled"]), "quantity"].sum()) if not inv.empty else 0
+
+# ------------------------------- OVERVIEW ----------------------------------
+if page == "Overview":
+    page_header("DdagalaWatch", "A clear view of medicine stock, batch expiry and inventory activity.", "INVENTORY OVERVIEW")
+    section_title("At a glance", "Key figures from the medicine inventory currently recorded in the system.")
+    cols = st.columns(4, gap="medium")
+    with cols[0]: kpi_card("REGISTERED MEDICINES", f"{len(meds):,}", "Items in the medicine catalogue", "#28766E")
+    with cols[1]: kpi_card("TOTAL RECORDED UNITS", f"{all_units:,}", "Across all recorded batches", "#6F8CBA")
+    with cols[2]: kpi_card("UNITS NEAR EXPIRY", f"{near_units:,}", "Expiry within the next 90 days", "#C78B36")
+    with cols[3]: kpi_card("EXPIRED UNITS", f"{expired_units:,}", "Must not be issued", "#C85D59")
+
+    if expired_units:
+        st.warning(f"Expiry control: {expired_units:,} units are recorded in expired batches. Keep these out of usable stock and follow the facility's approved quarantine and disposal process.")
+    if quarantined_units:
+        st.info(f"{quarantined_units:,} units are marked quarantined or recalled and are excluded from FEFO issue allocation.")
+
+    left, right = st.columns([1.25, 1], gap="large")
     with left:
-        st.subheader("Expiry monitoring")
-        if not inv.empty:
-            view = inv.copy()
-            view["Days to expiry"] = view["expiry_date"].apply(days_left)
-            view["Expiry status"] = view["Days to expiry"].apply(expiry_label)
-            st.dataframe(view[["name","batch_no","expiry_date","Days to expiry","quantity","location","Expiry status"]],
-                         use_container_width=True, hide_index=True)
-    with right:
-        st.subheader("Stock by medicine")
-        if not inv.empty:
-            summary = inv.groupby("name",as_index=False)["quantity"].sum()
-            st.bar_chart(summary.set_index("name"))
-    st.subheader("Quick system notes")
-    st.write("• Stock is tracked by medicine, batch, expiry date and storage location.")
-    st.write("• Stock issuing uses First Expiry, First Out (FEFO) allocation.")
-    st.write("• Expired, quarantined and recalled batches are excluded from issuing.")
-    st.write("• Use the navigation menu to register medicines, suppliers and stock movements.")
-
-elif page == "Medicines":
-    st.subheader("Medicine catalogue")
-    with st.expander("＋ Register a medicine", expanded=True):
-        with st.form("medicine_form"):
-            a,b = st.columns(2)
-            code = a.text_input("Medicine code *")
-            name = b.text_input("Medicine name *")
-            strength = a.text_input("Strength")
-            form = b.selectbox("Dosage form",["Tablet","Capsule","Syrup","Injection","Sachet","Cream","Other"])
-            unit = a.text_input("Stock unit *", "units")
-            reorder = b.number_input("Reorder level", min_value=0, value=20, step=1)
-            submitted = st.form_submit_button("Save medicine", type="primary")
-            if submitted:
-                if not code.strip() or not name.strip() or not unit.strip():
-                    st.error("Medicine code, name and stock unit are required.")
-                else:
-                    try:
-                        with db() as con:
-                            con.execute("""INSERT INTO medicines(code,name,strength,form,unit,reorder_level)
-                                           VALUES(?,?,?,?,?,?)""",
-                                        (code.strip().upper(),name.strip(),strength.strip(),form,unit.strip(),int(reorder)))
-                            con.commit()
-                        audit("Medicine registered", f"{code.upper()} - {name}", username)
-                        st.success("Medicine registered successfully.")
-                        st.rerun()
-                    except sqlite3.IntegrityError:
-                        st.error("That medicine code already exists.")
-    st.dataframe(meds, use_container_width=True, hide_index=True)
-
-elif page == "Suppliers":
-    st.subheader("Supplier management")
-    with st.form("supplier_form"):
-        name = st.text_input("Supplier name *")
-        contact = st.text_input("Contact person")
-        phone = st.text_input("Telephone")
-        email = st.text_input("Email")
-        if st.form_submit_button("Save supplier", type="primary"):
-            if not name.strip():
-                st.error("Supplier name is required.")
+        with st.container(border=True):
+            section_title("Expiry watch", "Batches requiring attention appear first.")
+            if not inv.empty:
+                watch = inv[inv["days_to_expiry"] <= 90].copy().sort_values("days_to_expiry")
+                watch = watch[["name", "batch_no", "expiry_date_display", "days_to_expiry", "quantity", "location", "expiry_status"]]
+                watch.columns = ["Medicine", "Batch", "Expiry date", "Days left", "Units", "Location", "Expiry status"]
+                table_or_empty(watch, "No batches are within the 90-day expiry warning window.", height=300)
             else:
-                with db() as con:
-                    con.execute("INSERT INTO suppliers(name,contact,phone,email) VALUES(?,?,?,?)",
-                                (name,contact,phone,email))
-                    con.commit()
-                audit("Supplier registered", name, username)
-                st.success("Supplier saved.")
-                st.rerun()
-    suppliers = pd.read_sql_query("SELECT * FROM suppliers ORDER BY name", db())
-    st.dataframe(suppliers, use_container_width=True, hide_index=True)
+                st.info("No batches have been recorded yet.")
+    with right:
+        with st.container(border=True):
+            section_title("Stock by medicine", "Recorded units across all batches.")
+            if not inv.empty:
+                summary = inv.groupby("name", as_index=False)["quantity"].sum().sort_values("quantity", ascending=False)
+                st.bar_chart(summary.set_index("name"), height=300)
+            else:
+                st.info("Stock levels will appear here after batches are recorded.")
 
-elif page == "Batch Inventory":
-    st.subheader("Batch-level inventory")
-    view = inv.copy()
-    if not view.empty:
-        view["Days to expiry"] = view["expiry_date"].apply(days_left)
-        view["Expiry status"] = view["Days to expiry"].apply(expiry_label)
-        st.dataframe(view, use_container_width=True, hide_index=True)
-    with st.expander("Update batch status / quarantine"):
+    bottom_left, bottom_right = st.columns([1, 1], gap="large")
+    with bottom_left:
+        with st.container(border=True):
+            section_title("Low-stock watch", "Medicines at or below their reorder level.")
+            if not meds.empty:
+                usable = inv[(inv["status"] == "Usable") & (inv["days_to_expiry"] >= 0)] if not inv.empty else inv
+                balances = usable.groupby("code", as_index=False)["quantity"].sum() if not usable.empty else pd.DataFrame(columns=["code", "quantity"])
+                low = meds[["code", "name", "unit", "reorder_level"]].merge(balances, on="code", how="left").fillna({"quantity": 0})
+                low = low[low["quantity"] <= low["reorder_level"]].copy()
+                low.columns = ["Code", "Medicine", "Unit", "Reorder level", "Usable units"]
+                table_or_empty(low, "No medicines are currently at or below their reorder levels.", height=220)
+            else:
+                st.info("Register medicines to monitor reorder levels.")
+    with bottom_right:
+        with st.container(border=True):
+            section_title("How DdagalaWatch helps", "The core controls built into this prototype.")
+            st.markdown("""
+            - **Batch-level tracking** — record expiry date, quantity and storage location.
+            - **Expiry alerts** — identify expired stock and batches approaching expiry.
+            - **FEFO issuing** — allocate the earliest-expiring eligible stock first.
+            - **Movement history** — retain receipts, issues and key audit events.
+            """)
+
+# ---------------------------- MEDICINES ------------------------------------
+elif page == "Medicine catalogue":
+    page_header("Medicine catalogue", "Create and maintain the list of medicines that the facility stores.", "MASTER DATA")
+    form_col, list_col = st.columns([0.9, 1.2], gap="large")
+    with form_col:
+        with st.container(border=True):
+            section_title("Add a medicine", "Fields marked * are required.")
+            with st.form("medicine_form", clear_on_submit=True):
+                a, b = st.columns(2)
+                code = a.text_input("Medicine code *", placeholder="e.g. MED005")
+                name = b.text_input("Medicine name *", placeholder="e.g. Ibuprofen")
+                strength = a.text_input("Strength", placeholder="e.g. 200 mg")
+                dosage_form = b.selectbox("Dosage form", ["Tablet", "Capsule", "Syrup", "Injection", "Sachet", "Cream", "Other"])
+                unit = a.text_input("Stock unit *", "units")
+                reorder = b.number_input("Reorder level", min_value=0, value=20, step=1)
+                submitted = st.form_submit_button("Save medicine", type="primary", use_container_width=True)
+                if submitted:
+                    if not code.strip() or not name.strip() or not unit.strip():
+                        st.error("Medicine code, medicine name and stock unit are required.")
+                    else:
+                        try:
+                            with db() as con:
+                                con.execute("INSERT INTO medicines(code,name,strength,form,unit,reorder_level) VALUES(?,?,?,?,?,?)",
+                                            (code.strip().upper(), name.strip(), strength.strip(), dosage_form, unit.strip(), int(reorder)))
+                                con.commit()
+                            audit("Medicine registered", f"{code.strip().upper()} - {name.strip()}", username)
+                            st.success("Medicine registered successfully.")
+                            st.rerun()
+                        except sqlite3.IntegrityError:
+                            st.error("That medicine code already exists. Use a unique code.")
+    with list_col:
+        with st.container(border=True):
+            section_title("Registered medicines", f"{len(meds)} medicine record(s) in the catalogue.")
+            if not meds.empty:
+                view = meds[["code", "name", "strength", "form", "unit", "reorder_level"]].copy()
+                view.columns = ["Code", "Medicine", "Strength", "Form", "Stock unit", "Reorder level"]
+                table_or_empty(view, height=510)
+            else:
+                st.info("No medicines registered yet. Add the first medicine using the form.")
+
+# ------------------------------- SUPPLIERS ---------------------------------
+elif page == "Suppliers":
+    suppliers = pd.read_sql_query("SELECT * FROM suppliers ORDER BY name", db())
+    page_header("Suppliers", "Maintain supplier contacts for stock receipts and procurement records.", "MASTER DATA")
+    form_col, list_col = st.columns([0.9, 1.2], gap="large")
+    with form_col:
+        with st.container(border=True):
+            section_title("Add a supplier", "Record the supplier's organisation and contact details.")
+            with st.form("supplier_form", clear_on_submit=True):
+                supplier_name = st.text_input("Supplier name *", placeholder="e.g. National Medical Stores")
+                a, b = st.columns(2)
+                contact = a.text_input("Contact person", placeholder="Full name")
+                phone = b.text_input("Telephone", placeholder="+256 ...")
+                email = st.text_input("Email address", placeholder="name@example.com")
+                if st.form_submit_button("Save supplier", type="primary", use_container_width=True):
+                    if not supplier_name.strip():
+                        st.error("Supplier name is required.")
+                    else:
+                        with db() as con:
+                            con.execute("INSERT INTO suppliers(name,contact,phone,email) VALUES(?,?,?,?)",
+                                        (supplier_name.strip(), contact.strip(), phone.strip(), email.strip()))
+                            con.commit()
+                        audit("Supplier registered", supplier_name.strip(), username)
+                        st.success("Supplier saved successfully.")
+                        st.rerun()
+    with list_col:
+        with st.container(border=True):
+            section_title("Supplier directory", f"{len(suppliers)} supplier record(s) available.")
+            if not suppliers.empty:
+                view = suppliers[["name", "contact", "phone", "email"]].copy()
+                view.columns = ["Supplier", "Contact person", "Telephone", "Email"]
+                table_or_empty(view, height=510)
+            else:
+                st.info("No suppliers registered yet.")
+
+# ----------------------------- BATCH INVENTORY -----------------------------
+elif page == "Batch inventory":
+    page_header("Batch inventory", "Inspect stock by batch, expiry date, storage location and usability status.", "STOCK CONTROL")
+    if not inv.empty:
+        f1, f2, f3 = st.columns([1, 1, 1.4])
+        status_filter = f1.selectbox("Batch status", ["All statuses", "Usable", "Quarantined", "Recalled", "Expired"])
+        location_filter = f2.selectbox("Location", ["All locations"] + sorted(inv["location"].dropna().unique().tolist()))
+        search_filter = f3.text_input("Search medicine or batch", placeholder="Type a medicine or batch number")
+        filtered = inv.copy()
+        if status_filter != "All statuses": filtered = filtered[filtered["status"] == status_filter]
+        if location_filter != "All locations": filtered = filtered[filtered["location"] == location_filter]
+        if search_filter.strip():
+            term = search_filter.strip().lower()
+            filtered = filtered[filtered.apply(lambda r: term in str(r["name"]).lower() or term in str(r["batch_no"]).lower() or term in str(r["code"]).lower(), axis=1)]
+        view = filtered[["code", "name", "batch_no", "expiry_date_display", "days_to_expiry", "quantity", "unit", "location", "status", "supplier"]].copy()
+        view.columns = ["Code", "Medicine", "Batch", "Expiry date", "Days left", "Units", "Unit", "Location", "Status", "Supplier"]
+        table_or_empty(view, "No batches match the selected filters.", height=380)
+        st.caption(f"Showing {len(filtered)} of {len(inv)} recorded batch(es).")
+    else:
+        st.info("No batches have been received yet. Use **Receive stock** to record the first batch.")
+
+    with st.expander("Update a batch status / quarantine", expanded=False):
         if not inv.empty:
-            bid = st.selectbox("Select batch", inv["batch_id"].tolist(),
-                               format_func=lambda x: f'{inv.loc[inv.batch_id==x,"batch_no"].iloc[0]} — {inv.loc[inv.batch_id==x,"name"].iloc[0]}')
-            status = st.selectbox("New status",["Usable","Quarantined","Recalled","Expired"])
-            reason = st.text_input("Reason for status change")
+            batch_options = inv["batch_id"].tolist()
+            bid = st.selectbox("Select batch", batch_options,
+                               format_func=lambda x: f'{inv.loc[inv.batch_id == x, "batch_no"].iloc[0]} — {inv.loc[inv.batch_id == x, "name"].iloc[0]}')
+            current_status = inv.loc[inv["batch_id"] == bid, "status"].iloc[0]
+            statuses = ["Usable", "Quarantined", "Recalled", "Expired"]
+            status = st.selectbox("New status", statuses, index=statuses.index(current_status) if current_status in statuses else 0)
+            reason = st.text_input("Reason for status change", placeholder="Briefly explain why this status is changing")
             if st.button("Update batch status"):
                 with db() as con:
-                    con.execute("UPDATE batches SET status=? WHERE id=?",(status,bid))
+                    con.execute("UPDATE batches SET status=? WHERE id=?", (status, bid))
                     con.commit()
                 audit("Batch status changed", f"Batch ID {bid}: {status}. {reason}", username)
                 st.success("Batch status updated.")
                 st.rerun()
+        else:
+            st.caption("There are no batches to update yet.")
 
-elif page == "Receive Stock":
-    st.subheader("Record a stock receipt")
+# ------------------------------- RECEIVE -----------------------------------
+elif page == "Receive stock":
     suppliers = pd.read_sql_query("SELECT * FROM suppliers ORDER BY name", db())
+    page_header("Receive stock", "Record a delivery and add quantities to the correct medicine batch.", "STOCK MOVEMENTS")
     if meds.empty or suppliers.empty:
-        st.warning("Register at least one medicine and one supplier first.")
+        st.warning("Before recording a receipt, register at least one medicine and one supplier.")
     else:
-        with st.form("receipt_form"):
-            medmap = {f'{r["code"]} — {r["name"]}':int(r["id"]) for _,r in meds.iterrows()}
-            medlabel = st.selectbox("Medicine",list(medmap))
-            batchno = st.text_input("Batch number *")
-            expiry = st.date_input("Expiry date", min_value=date.today())
-            qty = st.number_input("Quantity received",min_value=1,value=100,step=1)
-            location = st.text_input("Storage location","Main Store")
-            smap = {r["name"]:int(r["id"]) for _,r in suppliers.iterrows()}
-            supplier = st.selectbox("Supplier",list(smap))
-            ref = st.text_input("Delivery note / reference")
-            if st.form_submit_button("Post receipt",type="primary"):
-                if not batchno.strip() or not location.strip():
-                    st.error("Batch number and location are required.")
-                else:
-                    mid = medmap[medlabel]
-                    with db() as con:
-                        existing = con.execute("""SELECT id FROM batches WHERE medicine_id=? AND batch_no=? AND location=?""",
-                                               (mid,batchno.strip(),location.strip())).fetchone()
-                        if existing:
-                            con.execute("UPDATE batches SET quantity=quantity+?, expiry_date=?, supplier_id=? WHERE id=?",
-                                        (int(qty),expiry.isoformat(),smap[supplier],existing["id"]))
-                            bid = existing["id"]
-                        else:
-                            cur = con.execute("""INSERT INTO batches(medicine_id,batch_no,expiry_date,location,supplier_id,quantity,status)
-                                                 VALUES(?,?,?,?,?,?,'Usable')""",
-                                              (mid,batchno.strip(),expiry.isoformat(),location.strip(),smap[supplier],int(qty)))
-                            bid = cur.lastrowid
-                        con.execute("""INSERT INTO transactions(created_at,kind,medicine_id,batch_id,quantity,location,reference,performed_by,notes)
-                                       VALUES(?,?,?,?,?,?,?,?,?)""",
-                                    (datetime.now().isoformat(timespec="seconds"),"RECEIPT",mid,bid,int(qty),location,ref,username,"Stock received"))
-                        con.commit()
-                    audit("Stock received", f"{batchno}: +{qty} units. Ref: {ref}", username)
-                    st.success("Receipt posted and stock balance updated.")
-                    st.rerun()
+        with st.container(border=True):
+            section_title("New stock receipt", "Use the batch number and expiry date printed on the product packaging.")
+            with st.form("receipt_form", clear_on_submit=True):
+                medmap = {f'{r["code"]} — {r["name"]}': int(r["id"]) for _, r in meds.iterrows()}
+                smap = {r["name"]: int(r["id"]) for _, r in suppliers.iterrows()}
+                a, b = st.columns(2)
+                medlabel = a.selectbox("Medicine *", list(medmap))
+                batchno = b.text_input("Batch number *", placeholder="As printed on pack")
+                c, d = st.columns(2)
+                expiry = c.date_input("Expiry date *", min_value=date.today())
+                qty = d.number_input("Quantity received *", min_value=1, value=100, step=1)
+                e, f = st.columns(2)
+                location = e.text_input("Storage location *", "Main Store")
+                supplier = f.selectbox("Supplier *", list(smap))
+                ref = st.text_input("Delivery note / reference", placeholder="Optional reference number")
+                if st.form_submit_button("Post stock receipt", type="primary", use_container_width=True):
+                    if not batchno.strip() or not location.strip():
+                        st.error("Batch number and storage location are required.")
+                    else:
+                        mid = medmap[medlabel]
+                        with db() as con:
+                            existing = con.execute("SELECT id FROM batches WHERE medicine_id=? AND batch_no=? AND location=?",
+                                                   (mid, batchno.strip(), location.strip())).fetchone()
+                            if existing:
+                                con.execute("UPDATE batches SET quantity=quantity+?, expiry_date=?, supplier_id=? WHERE id=?",
+                                            (int(qty), expiry.isoformat(), smap[supplier], existing["id"]))
+                                bid = existing["id"]
+                            else:
+                                cur = con.execute("INSERT INTO batches(medicine_id,batch_no,expiry_date,location,supplier_id,quantity,status) VALUES(?,?,?,?,?,?,'Usable')",
+                                                  (mid, batchno.strip(), expiry.isoformat(), location.strip(), smap[supplier], int(qty)))
+                                bid = cur.lastrowid
+                            con.execute("INSERT INTO transactions(created_at,kind,medicine_id,batch_id,quantity,location,reference,performed_by,notes) VALUES(?,?,?,?,?,?,?,?,?)",
+                                        (datetime.now().isoformat(timespec="seconds"), "RECEIPT", mid, bid, int(qty), location.strip(), ref.strip(), username, "Stock received"))
+                            con.commit()
+                        audit("Stock received", f"{batchno.strip()}: +{qty} units. Ref: {ref}", username)
+                        st.success("Receipt posted. The batch balance has been updated.")
+                        st.rerun()
 
-elif page == "Issue Stock (FEFO)":
-    st.subheader("Issue stock using FEFO")
-    st.info("The system selects usable, non-expired batches with the earliest expiry date first.")
+# --------------------------------- ISSUE ------------------------------------
+elif page == "Issue stock (FEFO)":
+    page_header("Issue stock", "Allocate medicine using First Expiry, First Out (FEFO).", "STOCK MOVEMENTS")
+    st.info("DdagalaWatch proposes the earliest-expiring eligible batches first. Expired, quarantined and recalled batches are excluded.")
     if meds.empty:
-        st.warning("Register medicines first.")
+        st.warning("Register medicines before issuing stock.")
     else:
-        medmap = {f'{r["code"]} — {r["name"]}':int(r["id"]) for _,r in meds.iterrows()}
-        selected = st.selectbox("Medicine",list(medmap))
-        mid = medmap[selected]
-        qty = st.number_input("Quantity to issue",min_value=1,value=10,step=1)
-        location_filter = st.text_input("Location (leave blank for all locations)")
-        if st.button("Preview FEFO allocation"):
-            today = date.today().isoformat()
-            with db() as con:
-                sql = """SELECT * FROM batches WHERE medicine_id=? AND status='Usable'
-                         AND expiry_date>=? AND quantity>0"""
-                args = [mid,today]
-                if location_filter.strip():
-                    sql += " AND location=?"; args.append(location_filter.strip())
-                sql += " ORDER BY expiry_date ASC, id ASC"
-                rows = con.execute(sql,args).fetchall()
-            remaining = int(qty)
-            allocations = []
-            for r in rows:
-                take = min(remaining,int(r["quantity"]))
-                if take:
-                    allocations.append((r["id"],r["batch_no"],r["expiry_date"],r["location"],take))
-                    remaining -= take
-                if remaining == 0: break
-            if remaining:
-                st.error(f"Insufficient eligible stock. Short by {remaining} units. No stock was changed.")
-            else:
-                st.session_state["fefo_allocations"] = allocations
-                st.session_state["fefo_mid"] = mid
-                st.session_state["fefo_qty"] = int(qty)
-                st.success("FEFO allocation calculated. Review and confirm below.")
-        allocations = st.session_state.get("fefo_allocations")
-        if allocations and st.session_state.get("fefo_mid")==mid and st.session_state.get("fefo_qty")==int(qty):
-            st.dataframe(pd.DataFrame(allocations,columns=["Batch ID","Batch number","Expiry","Location","Quantity to issue"]),
-                         use_container_width=True,hide_index=True)
-            reference = st.text_input("Issue reference / requisition number")
-            if st.button("Confirm and post issue",type="primary"):
+        with st.container(border=True):
+            section_title("Issue request", "Preview the allocation before confirming the stock movement.")
+            medmap = {f'{r["code"]} — {r["name"]}': int(r["id"]) for _, r in meds.iterrows()}
+            a, b = st.columns(2)
+            selected = a.selectbox("Medicine", list(medmap))
+            qty = b.number_input("Quantity to issue", min_value=1, value=10, step=1)
+            location_filter = st.text_input("Limit to a location (optional)", placeholder="Leave blank to use all locations")
+            if st.button("Preview FEFO allocation", type="primary"):
+                today = date.today().isoformat()
                 with db() as con:
-                    for bid,bno,exp,loc,take in allocations:
-                        current = con.execute("SELECT quantity,status,expiry_date FROM batches WHERE id=?",(bid,)).fetchone()
-                        if not current or current["status"]!="Usable" or current["expiry_date"]<date.today().isoformat() or current["quantity"]<take:
-                            st.error("Stock changed during confirmation. Please preview the allocation again.")
-                            st.stop()
-                    for bid,bno,exp,loc,take in allocations:
-                        con.execute("UPDATE batches SET quantity=quantity-? WHERE id=?",(take,bid))
-                        con.execute("""INSERT INTO transactions(created_at,kind,medicine_id,batch_id,quantity,location,reference,performed_by,notes)
-                                       VALUES(?,?,?,?,?,?,?,?,?)""",
-                                    (datetime.now().isoformat(timespec="seconds"),"ISSUE",mid,bid,-take,loc,reference,username,"FEFO issue"))
-                    con.commit()
-                audit("Stock issued", f"Medicine ID {mid}; total {qty}; FEFO allocations {allocations}", username)
-                st.session_state.pop("fefo_allocations",None)
-                st.success("Stock issue posted successfully.")
-                st.rerun()
+                    sql = "SELECT * FROM batches WHERE medicine_id=? AND status='Usable' AND expiry_date>=? AND quantity>0"
+                    args = [medmap[selected], today]
+                    if location_filter.strip():
+                        sql += " AND location=?"
+                        args.append(location_filter.strip())
+                    sql += " ORDER BY expiry_date ASC, id ASC"
+                    rows = con.execute(sql, args).fetchall()
+                remaining = int(qty)
+                allocations = []
+                for row in rows:
+                    take = min(remaining, int(row["quantity"]))
+                    if take:
+                        allocations.append((row["id"], row["batch_no"], row["expiry_date"], row["location"], take))
+                        remaining -= take
+                    if remaining == 0: break
+                if remaining:
+                    st.session_state.pop("fefo_allocations", None)
+                    st.error(f"Insufficient eligible stock. The request is short by {remaining} unit(s). No stock has been changed.")
+                else:
+                    st.session_state["fefo_allocations"] = allocations
+                    st.session_state["fefo_mid"] = medmap[selected]
+                    st.session_state["fefo_qty"] = int(qty)
+                    st.success("Allocation prepared. Review the batch breakdown below before confirming.")
+        allocations = st.session_state.get("fefo_allocations")
+        if allocations and st.session_state.get("fefo_mid") == medmap[selected] and st.session_state.get("fefo_qty") == int(qty):
+            with st.container(border=True):
+                section_title("Proposed FEFO allocation", "The earliest expiry dates are allocated first.")
+                allocation_df = pd.DataFrame(allocations, columns=["Batch ID", "Batch number", "Expiry date", "Location", "Units to issue"])
+                table_or_empty(allocation_df)
+                reference = st.text_input("Issue reference / requisition number", placeholder="Optional reference")
+                if st.button("Confirm and post issue", type="primary"):
+                    valid = True
+                    with db() as con:
+                        for bid, bno, exp, loc, take in allocations:
+                            current = con.execute("SELECT quantity,status,expiry_date FROM batches WHERE id=?", (bid,)).fetchone()
+                            if not current or current["status"] != "Usable" or current["expiry_date"] < date.today().isoformat() or current["quantity"] < take:
+                                valid = False
+                                break
+                        if valid:
+                            for bid, bno, exp, loc, take in allocations:
+                                con.execute("UPDATE batches SET quantity=quantity-? WHERE id=?", (take, bid))
+                                con.execute("INSERT INTO transactions(created_at,kind,medicine_id,batch_id,quantity,location,reference,performed_by,notes) VALUES(?,?,?,?,?,?,?,?,?)",
+                                            (datetime.now().isoformat(timespec="seconds"), "ISSUE", medmap[selected], bid, -take, loc, reference.strip(), username, "FEFO issue"))
+                            con.commit()
+                    if not valid:
+                        st.error("Stock changed after the preview. Please prepare a fresh FEFO allocation.")
+                    else:
+                        audit("Stock issued", f"Medicine ID {medmap[selected]}; total {qty}; FEFO allocations {allocations}", username)
+                        st.session_state.pop("fefo_allocations", None)
+                        st.success("Stock issue posted successfully.")
+                        st.rerun()
 
-elif page == "Alerts":
-    st.subheader("Expiry and low-stock alerts")
+# -------------------------------- ALERTS ------------------------------------
+elif page == "Expiry & stock alerts":
+    page_header("Expiry & stock alerts", "Prioritise batches that need attention and identify medicines below their reorder levels.", "INVENTORY CONTROL")
     if inv.empty:
-        st.info("No batches registered.")
+        st.info("No batches have been recorded yet. Alerts will appear here when stock is received.")
     else:
-        a = inv.copy()
-        a["Days to expiry"] = a["expiry_date"].apply(days_left)
-        a["Alert"] = a["Days to expiry"].apply(expiry_label)
-        a["Alert"] = a.apply(lambda r: r["status"] if r["status"] in ["Quarantined","Recalled"] else r["Alert"],axis=1)
-        st.markdown("#### Expiry alerts")
-        flagged = a[(a["Days to expiry"]<=90) | (a["status"].isin(["Quarantined","Recalled"]))]
-        if flagged.empty: st.success("No batches currently require expiry attention.")
-        else: st.dataframe(flagged[["name","batch_no","expiry_date","Days to expiry","quantity","location","Alert"]],
-                           use_container_width=True,hide_index=True)
-        st.markdown("#### Low-stock alerts")
-        totals = a.groupby(["code","name","unit"],as_index=False)["quantity"].sum()
-        totals = totals.merge(meds[["code","reorder_level"]],on="code",how="left")
-        low = totals[totals["quantity"]<=totals["reorder_level"]]
-        if low.empty: st.success("No medicines are at or below their reorder levels.")
-        else: st.dataframe(low,use_container_width=True,hide_index=True)
+        flagged = inv[(inv["days_to_expiry"] <= 90) | (inv["status"].isin(["Quarantined", "Recalled"]))].copy()
+        expired_count = int(inv.loc[inv["days_to_expiry"] < 0, "quantity"].sum())
+        soon_count = int(inv.loc[inv["days_to_expiry"].between(0, 30), "quantity"].sum())
+        warning_count = int(inv.loc[inv["days_to_expiry"].between(31, 90), "quantity"].sum())
+        unusable_count = int(inv.loc[inv["status"].isin(["Quarantined", "Recalled"]), "quantity"].sum())
+        c1, c2, c3, c4 = st.columns(4, gap="medium")
+        with c1: kpi_card("EXPIRED", f"{expired_count:,}", "Units past expiry", "#C85D59")
+        with c2: kpi_card("0–30 DAYS", f"{soon_count:,}", "Critical expiry window", "#C78B36")
+        with c3: kpi_card("31–90 DAYS", f"{warning_count:,}", "Plan stock use or action", "#6F8CBA")
+        with c4: kpi_card("RESTRICTED", f"{unusable_count:,}", "Quarantined or recalled units", "#8A6F9E")
+        expiry_tab, low_tab, restricted_tab = st.tabs(["Expiry watch", "Low stock", "Restricted batches"])
+        with expiry_tab:
+            expiry_view = flagged[flagged["days_to_expiry"] <= 90].copy().sort_values("days_to_expiry")
+            expiry_view = expiry_view[["name", "batch_no", "expiry_date_display", "days_to_expiry", "quantity", "location", "expiry_status"]]
+            expiry_view.columns = ["Medicine", "Batch", "Expiry date", "Days left", "Units", "Location", "Expiry status"]
+            table_or_empty(expiry_view, "No batches are currently within the expiry alert window.")
+        with low_tab:
+            usable = inv[(inv["status"] == "Usable") & (inv["days_to_expiry"] >= 0)]
+            balances = usable.groupby("code", as_index=False)["quantity"].sum() if not usable.empty else pd.DataFrame(columns=["code", "quantity"])
+            low = meds[["code", "name", "unit", "reorder_level"]].merge(balances, on="code", how="left").fillna({"quantity": 0})
+            low = low[low["quantity"] <= low["reorder_level"]].copy()
+            low.columns = ["Code", "Medicine", "Unit", "Reorder level", "Usable units"]
+            table_or_empty(low, "No medicines are currently at or below their reorder levels.")
+        with restricted_tab:
+            restricted = inv[inv["status"].isin(["Quarantined", "Recalled"])].copy()
+            restricted = restricted[["name", "batch_no", "expiry_date_display", "quantity", "location", "status"]]
+            restricted.columns = ["Medicine", "Batch", "Expiry date", "Units", "Location", "Status"]
+            table_or_empty(restricted, "No batches are currently marked quarantined or recalled.")
 
+# -------------------------------- REPORTS -----------------------------------
 elif page == "Reports":
-    st.subheader("Inventory reports")
-    tabs = st.tabs(["Stock balance","Expiry report","Transactions"])
-    with tabs[0]:
+    page_header("Reports", "Review stock balances, expiry exposure and recorded stock movements.", "INSIGHTS & EXPORTS")
+    stock_tab, expiry_tab, tx_tab = st.tabs(["Stock balance", "Expiry report", "Transactions"])
+    with stock_tab:
+        section_title("Stock balance", "Total units currently recorded for each medicine.")
         if not inv.empty:
-            report = inv.groupby(["code","name","unit"],as_index=False)["quantity"].sum()
-            st.dataframe(report,use_container_width=True,hide_index=True)
-            st.download_button("Download stock balance CSV",report.to_csv(index=False).encode("utf-8"),
-                               "StockBalanceReport.csv","text/csv")
-    with tabs[1]:
-        report = inv.copy()
-        if not report.empty:
-            report["days_to_expiry"] = report["expiry_date"].apply(days_left)
-            report["expiry_status"] = report["days_to_expiry"].apply(expiry_label)
-            st.dataframe(report,use_container_width=True,hide_index=True)
-            st.download_button("Download expiry report CSV",report.to_csv(index=False).encode("utf-8"),
-                               "ExpiryReport.csv","text/csv")
-    with tabs[2]:
-        tx = pd.read_sql_query("""SELECT t.id,t.created_at,t.kind,m.code,m.name,b.batch_no,t.quantity,
-                                  t.location,t.reference,t.performed_by,t.notes
+            report = inv.groupby(["code", "name", "unit"], as_index=False)["quantity"].sum()
+            report.columns = ["Code", "Medicine", "Unit", "Total units"]
+            table_or_empty(report)
+            st.download_button("Download stock balance CSV", report.to_csv(index=False).encode("utf-8"), "DdagalaWatchStockBalance.csv", "text/csv")
+        else:
+            st.info("No stock data is available for reporting yet.")
+    with expiry_tab:
+        section_title("Expiry report", "Batch-level expiry dates and current expiry classifications.")
+        if not inv.empty:
+            report = inv[["code", "name", "batch_no", "expiry_date_display", "days_to_expiry", "quantity", "location", "status", "expiry_status"]].copy()
+            report.columns = ["Code", "Medicine", "Batch", "Expiry date", "Days left", "Units", "Location", "Batch status", "Expiry status"]
+            table_or_empty(report)
+            st.download_button("Download expiry report CSV", report.to_csv(index=False).encode("utf-8"), "DdagalaWatchExpiryReport.csv", "text/csv")
+        else:
+            st.info("No expiry records are available yet.")
+    with tx_tab:
+        section_title("Stock transactions", "Receipts and issues posted through the system.")
+        tx = pd.read_sql_query("""SELECT t.id, t.created_at, t.kind, m.code, m.name, b.batch_no, t.quantity,
+                                  t.location, t.reference, t.performed_by, t.notes
                                   FROM transactions t JOIN medicines m ON m.id=t.medicine_id
-                                  LEFT JOIN batches b ON b.id=t.batch_id ORDER BY t.id DESC""",db())
-        st.dataframe(tx,use_container_width=True,hide_index=True)
-        st.download_button("Download transactions CSV",tx.to_csv(index=False).encode("utf-8"),
-                           "TransactionsReport.csv","text/csv")
+                                  LEFT JOIN batches b ON b.id=t.batch_id ORDER BY t.id DESC""", db())
+        table_or_empty(tx)
+        st.download_button("Download transactions CSV", tx.to_csv(index=False).encode("utf-8"), "DdagalaWatchTransactions.csv", "text/csv")
 
-elif page == "Audit Trail":
-    st.subheader("Audit trail")
-    log = pd.read_sql_query("SELECT * FROM audit ORDER BY id DESC",db())
-    st.caption("Records key actions performed in this prototype.")
-    st.dataframe(log,use_container_width=True,hide_index=True)
-    st.warning("This academic prototype uses a simple demo-user field. A production deployment requires proper authenticated accounts, server-enforced role permissions and protected audit storage.")
+# ------------------------------- AUDIT -------------------------------------
+elif page == "Audit trail":
+    page_header("Audit trail", "A chronological record of key actions performed in this prototype.", "SYSTEM ACTIVITY")
+    log = pd.read_sql_query("SELECT * FROM audit ORDER BY id DESC", db())
+    with st.container(border=True):
+        section_title("Recent activity", f"{len(log)} audit event(s) recorded.")
+        table_or_empty(log)
+    st.warning("Prototype limitation: the operator name is a demo field, not secure authentication. A production deployment requires authenticated accounts, server-enforced role permissions and protected audit storage.")
 
-st.sidebar.divider()
-st.sidebar.caption(f"Today: {date.today().strftime('%d %b %Y')}")
-st.sidebar.caption("DdagalaWatch • Academic prototype")
+st.markdown(
+    f'<div style="text-align:center;color:#93A29C;font-size:11px;padding:22px 0 0;">'
+    f'DdagalaWatch · Academic prototype · {date.today().strftime("%d %b %Y")} · Use synthetic demonstration data</div>',
+    unsafe_allow_html=True,
+)
