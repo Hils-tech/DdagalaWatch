@@ -1114,5 +1114,4 @@ elif page == "Audit Trail":
     page_title("Audit trail", "Review key actions captured by this academic prototype.", "SYSTEM ACTIVITY")
     with db() as con: log = pd.read_sql_query("SELECT id,created_at,username,action,details FROM audit ORDER BY id DESC", con)
     show_table(log, "No audit events recorded yet.")
-    st.warning("The operator name is a demo field, not secure authentication. A production version needs authenticated accounts, server-enforced roles and protected audit storage.")
-
+    
