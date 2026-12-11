@@ -1,5 +1,8 @@
 __pycache__/
 *.py[cod]
+*.db
+*.sqlite
 .venv/
-ddagalawatch.db
+venv/
 .streamlit/secrets.toml
+.DS_Store

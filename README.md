@@ -1,35 +1,27 @@
 # DdagalaWatch
 
-**Drug Expiry Alert and Inventory Management System** — an academic prototype for batch-level medicine inventory monitoring.
+**Drug Expiry & Inventory Management System** — an academic prototype for batch-level medicine inventory monitoring.
 
 ## Features
 
 - Medicine catalogue and supplier directory
-- Batch-level stock records with expiry dates and storage locations
-- Stock receipt recording and transaction history
-- FEFO (First Expiry, First Out) issue preview and confirmation
-- Expiry alerts for expired, 0–30 day, 31–60 day and 61–90 day windows
-- Low-stock monitoring against reorder levels
-- Quarantine and recall status tracking
-- Stock, expiry and transaction reports with CSV downloads
-- Basic audit trail
+- Batch-level stock records with expiry dates, locations and unit costs
+- Stock receiving and FEFO issue allocation
+- Stock transfers between storage locations
+- Expiry, low-stock, quarantined and recalled stock alerts
+- Disposal request and approval workflow
+- Stock movement history, audit trail and downloadable CSV reports
+- Administration settings and SQLite database backup
 
 ## Run locally
 
-1. Install Python 3.10 or later.
-2. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Run the application:
-
-   ```bash
-   streamlit run DdagalaWatch.py
-   ```
-
-The application creates `ddagalawatch.db` in the project folder and inserts synthetic demonstration records when the database is first created.
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run DdagalaWatch.py
+```
 
 ## Deploy on Streamlit Community Cloud
 
@@ -37,12 +29,6 @@ The application creates `ddagalawatch.db` in the project folder and inserts synt
 - Branch: `main`
 - Main file path: `DdagalaWatch.py`
 
-The `.streamlit/config.toml` file defines the light theme and chart palette. Keep the `.streamlit` folder at the repository root when uploading it.
-
 ## Important prototype limitations
 
-- Use synthetic demonstration data only. Do not enter patient data or confidential facility records.
-- The operator field is a demo username, not secure authentication or role-based access control.
-- SQLite storage on Streamlit Community Cloud is not a durable production database and may not persist across app restarts or redeployments.
-- This prototype demonstrates inventory and expiry workflows; it is not validated for clinical or production deployment.
-- A production implementation would need persistent managed database storage, authentication, role permissions, backup and recovery, secure audit storage, and facility approval.
+This project uses SQLite and a demo operator selector. It does not implement secure authentication, server-enforced role permissions, independent approval identities, or durable cloud database storage. Streamlit Community Cloud's local filesystem should not be treated as a durable production database. Use synthetic demonstration data only; do not enter patient-identifiable or confidential facility information. Validate local facility procedures, expiry-date interpretation, access control, backups and disposal approvals before any operational use.
