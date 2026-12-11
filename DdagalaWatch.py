@@ -123,203 +123,56 @@ def expiry_label(d):
 
 init_db()
 
-# Visual system: calm, modern health-tech interface with clear status colours.
+# Visual system: refined clinical dashboard inspired by the supplied reference.
 st.markdown(r"""
 <style>
-:root {
-    --ink: #183A37;
-    --brand: #28766E;
-    --brand-dark: #1B5B55;
-    --brand-soft: #EAF4F1;
-    --gold: #C69A62;
-    --page: #F4F7F5;
-    --surface: #FFFFFF;
-    --line: #E1E9E5;
-    --muted: #6A7E78;
-    --red: #C85D59;
-    --amber: #C78B36;
-    --green: #39846D;
-}
-
-html, body, .stApp, [data-testid="stAppViewContainer"] {
-    background: var(--page) !important;
-    color: var(--ink) !important;
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-}
-[data-testid="stHeader"] { background: rgba(244,247,245,.94) !important; }
-[data-testid="stToolbar"] { right: 1rem; }
-.block-container {
-    max-width: 1460px !important;
-    padding-top: 2rem !important;
-    padding-bottom: 3rem !important;
-    padding-left: 2.4rem !important;
-    padding-right: 2.4rem !important;
-}
-
-/* Main type */
-h1, h2, h3, h4, p, label { color: var(--ink); }
-h1, h2, h3, h4 { letter-spacing: -0.025em; }
-h1 { font-size: 2.2rem !important; font-weight: 760 !important; }
-h2 { font-size: 1.55rem !important; font-weight: 730 !important; }
-h3 { font-size: 1.18rem !important; font-weight: 700 !important; }
-p { line-height: 1.55; }
-[data-testid="stCaptionContainer"] p { color: var(--muted) !important; }
-
-/* Sidebar brand and navigation */
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #173F3B 0%, #123431 100%) !important;
-    border-right: 1px solid rgba(255,255,255,.08) !important;
-}
-[data-testid="stSidebar"] * { color: #F5FAF8; }
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color: #B9D0C9 !important; }
-.brand-lockup { display:flex; align-items:center; gap:12px; padding: 9px 4px 20px; }
-.brand-symbol { width:42px; height:42px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:#DDEFE9; color:#1B5B55; font-weight:850; font-size:17px; letter-spacing:-1px; }
-.brand-name { color:#FFFFFF; font-size:19px; font-weight:780; letter-spacing:-.4px; }
-.brand-tagline { color:#B9D0C9; font-size:11px; margin-top:2px; }
-.sidebar-kicker { color:#A8C9BF; font-size:10px; letter-spacing:1.6px; font-weight:800; margin: 14px 0 8px; }
-[data-testid="stSidebar"] [data-testid="stRadio"] > label { display:none; }
-[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] { gap:5px; }
-[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label {
-    border-radius:10px !important;
-    padding:8px 11px !important;
-    border:1px solid transparent !important;
-    background:transparent !important;
-    transition: all .15s ease;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:hover {
-    background:rgba(255,255,255,.09) !important;
-    border-color:rgba(255,255,255,.08) !important;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label[data-checked="true"] {
-    background:rgba(220,241,233,.16) !important;
-    border-color:rgba(220,241,233,.2) !important;
-}
-[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label p { color:#F5FAF8 !important; font-weight:650 !important; }
-[data-testid="stSidebar"] input {
-    background:#F7FBF9 !important;
-    color:#183A37 !important;
-    -webkit-text-fill-color:#183A37 !important;
-    border-radius:8px !important;
-}
-[data-testid="stSidebar"] [data-testid="stAlert"] { background:rgba(255,255,255,.08) !important; border:1px solid rgba(255,255,255,.14) !important; }
-.sidebar-foot { border-top:1px solid rgba(255,255,255,.14); margin-top:20px; padding-top:14px; color:#B9D0C9; font-size:11px; line-height:1.7; }
-
-/* Page header */
-.page-heading {
-    background: linear-gradient(115deg, #FFFFFF 0%, #F0F7F4 100%);
-    border:1px solid var(--line);
-    border-left:5px solid var(--brand);
-    border-radius:16px;
-    padding:22px 26px 20px;
-    margin: 0 0 24px 0;
-    box-shadow:0 5px 18px rgba(24,58,55,.035);
-}
-.page-eyebrow { color:var(--brand); font-size:10px; font-weight:850; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:7px; }
-.page-title { color:var(--ink); font-weight:790; font-size:29px; line-height:1.18; letter-spacing:-1px; margin:0; }
-.page-description { color:var(--muted); font-size:14px; margin:7px 0 0 0; }
-.section-intro { color:var(--muted); font-size:13px; margin-top:-5px; margin-bottom:14px; }
-
-/* KPI cards */
-.kpi-card {
-    background:#FFFFFF;
-    border:1px solid var(--line);
-    border-radius:15px;
-    padding:17px 18px 16px;
-    min-height:122px;
-    box-shadow:0 5px 16px rgba(24,58,55,.045);
-    position:relative;
-    overflow:hidden;
-}
-.kpi-card:after { content:""; position:absolute; top:0; left:0; width:100%; height:4px; background:var(--kpi-color, var(--brand)); }
-.kpi-label { color:var(--muted); font-size:12px; font-weight:650; margin-bottom:11px; }
-.kpi-value { color:var(--ink); font-size:31px; line-height:1; font-weight:820; letter-spacing:-1px; }
-.kpi-note { color:#82918C; font-size:11px; margin-top:9px; }
-
-/* Widgets: keep every input readable in the light interface */
-[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
-[data-testid="stWidgetLabel"] p, [data-testid="stForm"] label,
-[data-testid="stForm"] [data-testid="stWidgetLabel"] *,
-.stTextInput label, .stTextArea label, .stNumberInput label,
-.stDateInput label, .stSelectbox label, .stMultiSelect label,
-.stRadio label, .stCheckbox label, .stSlider label {
-    color:#29413D !important;
-    -webkit-text-fill-color:#29413D !important;
-    opacity:1 !important;
-    font-weight:650 !important;
-}
-[data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
-[data-testid="stDateInput"] input, [data-testid="stTextArea"] textarea,
-[data-baseweb="input"] input, [data-baseweb="textarea"] textarea {
-    background:#FFFFFF !important;
-    color:#213B37 !important;
-    -webkit-text-fill-color:#213B37 !important;
-    caret-color:#213B37 !important;
-    border:1px solid #C8D7D1 !important;
-    border-radius:9px !important;
-    min-height:42px;
-}
-[data-testid="stTextInput"] input::placeholder, [data-testid="stTextArea"] textarea::placeholder { color:#82918C !important; opacity:1 !important; }
-[data-testid="stTextInput"] input:focus, [data-testid="stNumberInput"] input:focus,
-[data-testid="stDateInput"] input:focus, [data-testid="stTextArea"] textarea:focus {
-    border-color:var(--brand) !important;
-    box-shadow:0 0 0 2px rgba(40,118,110,.12) !important;
-}
-[data-testid="stSelectbox"] [data-baseweb="select"] > div,
-[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
-    background:#FFFFFF !important; color:#213B37 !important;
-    border:1px solid #C8D7D1 !important; border-radius:9px !important; min-height:42px;
-}
-[data-testid="stSelectbox"] [role="combobox"], [data-testid="stSelectbox"] [role="combobox"] *,
-[data-testid="stMultiSelect"] [role="combobox"], [data-testid="stMultiSelect"] [role="combobox"] * {
-    color:#213B37 !important; -webkit-text-fill-color:#213B37 !important;
-}
-[data-baseweb="popover"], [data-baseweb="menu"], [role="listbox"], [role="option"] { background:#FFFFFF !important; color:#213B37 !important; }
-[role="option"]:hover { background:#EAF4F1 !important; }
-
-/* Buttons */
-div.stButton > button, div.stFormSubmitButton > button, div[data-testid="stDownloadButton"] > button {
-    background:var(--brand) !important;
-    color:#FFFFFF !important;
-    -webkit-text-fill-color:#FFFFFF !important;
-    border:1px solid var(--brand) !important;
-    border-radius:9px !important;
-    font-weight:720 !important;
-    min-height:41px !important;
-    padding:0 17px !important;
-    transition:all .15s ease;
-}
-div.stButton > button:hover, div.stFormSubmitButton > button:hover,
-div[data-testid="stDownloadButton"] > button:hover { background:var(--brand-dark) !important; border-color:var(--brand-dark) !important; }
-div.stButton > button:focus, div.stFormSubmitButton > button:focus { box-shadow:0 0 0 3px rgba(40,118,110,.18) !important; }
-
-/* Containers, forms, tabs, tables and alerts */
-[data-testid="stVerticalBlockBorderWrapper"] > div,
-[data-testid="stForm"], [data-testid="stExpander"] {
-    border-color:var(--line) !important;
-    border-radius:13px !important;
-}
-[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {
-    color:var(--ink) !important; -webkit-text-fill-color:var(--ink) !important; font-weight:720 !important;
-}
-button[data-baseweb="tab"] { color:#536B65 !important; font-weight:680 !important; }
-button[data-baseweb="tab"][aria-selected="true"] { color:var(--brand) !important; }
-div[data-baseweb="tab-highlight"] { background:var(--brand) !important; }
-[data-testid="stDataFrame"], [data-testid="stTable"] {
-    border:1px solid var(--line) !important; border-radius:11px !important; overflow:hidden !important; background:#FFFFFF !important;
-}
-[data-testid="stPlotlyChart"], [data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"] {
-    background:#FFFFFF !important; border:1px solid var(--line) !important; border-radius:13px !important; padding:8px !important;
-}
-[data-testid="stAlert"] { border-radius:10px !important; border-left-width:4px !important; }
-hr { border-color:var(--line) !important; }
-a { color:var(--brand) !important; }
-
-@media (max-width: 900px) {
-    .block-container { padding-left:1rem !important; padding-right:1rem !important; }
-    .page-heading { padding:18px; }
-    .page-title { font-size:24px; }
-}
+:root{--forest:#16483E;--forest2:#103B33;--page:#EAF1EB;--paper:#FCFCF8;--ink:#172E2A;--muted:#71827B;--line:#D5E1D8;--red:#B92820;--amber:#D18A2C;--gold:#B97821;--blue:#6F8EAE}
+html,body,.stApp,[data-testid="stAppViewContainer"]{background:var(--page)!important;color:var(--ink)!important;font-family:Inter,Arial,sans-serif!important}
+[data-testid="stHeader"]{background:rgba(234,241,235,.96)!important}
+.block-container{max-width:1500px!important;padding:1.1rem 2.3rem 2.5rem!important}
+h1,h2,h3{color:var(--ink)!important;letter-spacing:-.025em}
+h1,h2{font-family:Georgia,'Times New Roman',serif!important;font-weight:600!important}
+h1{font-size:2.1rem!important}h2{font-size:1.55rem!important}h3{font-size:1.1rem!important}
+p{color:var(--ink)}[data-testid="stCaptionContainer"] p{color:var(--muted)!important}
+/* Top navigation */
+.topbar{display:flex;align-items:center;gap:12px;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0 15px;margin-bottom:24px}
+.brandmark{width:38px;height:38px;border-radius:11px;background:var(--forest);color:white;display:flex;align-items:center;justify-content:center;font-size:19px}
+.brandtitle{font-family:Georgia,serif;font-weight:700;font-size:24px;color:#172E2A;line-height:1.05}
+.brandcaption{font-size:11px;color:var(--muted);margin-top:3px}
+[data-testid="stSidebar"]{display:none}
+/* Dashboard hero and cards */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:0 0 18px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#267365;text-transform:uppercase;margin-bottom:8px}
+.hero-title{font-family:Georgia,serif;font-size:32px;font-weight:700;color:var(--forest);line-height:1.1}
+.hero-sub{color:var(--muted);font-size:14px;margin-top:8px}
+.kpi-card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px 18px 17px;min-height:118px;box-shadow:0 3px 12px rgba(20,65,55,.035);position:relative;overflow:hidden}
+.kpi-card:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:var(--kpi-color,var(--forest))}
+.kpi-label{font-size:12px;color:var(--muted);margin-bottom:11px;font-weight:600}
+.kpi-value{font-family:Georgia,serif;font-size:31px;line-height:1;color:var(--kpi-color,var(--ink));font-weight:700}
+.kpi-note{font-size:11px;color:var(--muted);margin-top:9px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:20px 22px;height:100%}
+.panel-title{font-family:Georgia,serif;font-size:23px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.panel-sub{font-size:13px;color:var(--muted);margin-bottom:15px}
+.expiry-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.expiry-row:last-child{border-bottom:0}.expiry-name{font-weight:700;color:var(--ink);font-size:14px}.expiry-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.pill{border-radius:7px;padding:5px 9px;font-size:11px;font-weight:750;white-space:nowrap}.pill-red{background:#B92820;color:white}.pill-amber{background:#F8E5BF;color:#754A0D}.pill-green{background:#DCECE3;color:#205D49}
+.alert-banner{background:#B92820;color:white;border-radius:13px;padding:15px 19px;margin-bottom:17px;font-weight:650}
+.alert-banner *{color:white!important}
+/* Inputs, tables, buttons */
+[data-testid="stWidgetLabel"],[data-testid="stWidgetLabel"] *,label{color:#29413B!important;opacity:1!important}
+[data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="select"]>div{background:#fff!important;border:1px solid #C9D8CF!important;border-radius:9px!important}
+input,textarea,[role="combobox"],[role="option"]{color:#203B34!important;-webkit-text-fill-color:#203B34!important}
+[data-testid="stDataFrame"],[data-testid="stTable"]{border:1px solid var(--line)!important;border-radius:10px!important;overflow:hidden!important;background:#fff!important}
+div.stButton>button,div.stFormSubmitButton>button,div[data-testid="stDownloadButton"]>button{background:var(--forest)!important;color:white!important;border:1px solid var(--forest)!important;border-radius:9px!important;font-weight:650!important;min-height:40px!important}
+div.stButton>button:hover,div.stFormSubmitButton>button:hover{background:var(--forest2)!important}
+.stApp [data-testid="stMain"] [data-testid="stBaseButton-secondary"]{background:#FCFCF8!important;color:#31564D!important;border:1px solid #D5E1D8!important}
+.stApp [data-testid="stMain"] [data-testid="stBaseButton-secondary"] *{color:#31564D!important;-webkit-text-fill-color:#31564D!important}
+.stApp [data-testid="stMain"] [data-testid="stBaseButton-primary"]{background:#16483E!important;color:#FFFFFF!important}
+.stApp [data-testid="stMain"] [data-testid="stBaseButton-primary"] *{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
+[data-testid="stAlert"]{border-radius:10px!important}
+[data-testid="stVerticalBlockBorderWrapper"]>div,[data-testid="stForm"],[data-testid="stExpander"]{border-color:var(--line)!important;border-radius:12px!important}
+hr{border-color:var(--line)!important}
+@media(max-width:900px){.block-container{padding:1rem!important}.brandtitle{font-size:20px}.hero-title{font-size:26px}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -357,37 +210,28 @@ def table_or_empty(frame, empty_message="No records to display yet.", height=Non
         st.dataframe(frame, **kwargs)
 
 
-# Navigation is intentionally plain-language so a first-time user can find tasks quickly.
-NAV_ITEMS = [
-    "Overview", "Medicine catalogue", "Suppliers", "Batch inventory",
-    "Receive stock", "Issue stock (FEFO)", "Expiry & stock alerts", "Reports", "Audit trail"
-]
-NAV_LABELS = {
-    "Overview": "⌂   Overview",
-    "Medicine catalogue": "✚   Medicine catalogue",
-    "Suppliers": "▤   Suppliers",
-    "Batch inventory": "▦   Batch inventory",
-    "Receive stock": "↓   Receive stock",
-    "Issue stock (FEFO)": "↑   Issue stock (FEFO)",
-    "Expiry & stock alerts": "⚑   Expiry & stock alerts",
-    "Reports": "▥   Reports",
-    "Audit trail": "◷   Audit trail",
-}
-
-st.sidebar.markdown(
-    '<div class="brand-lockup"><div class="brand-symbol">DW</div><div>'
-    '<div class="brand-name">DdagalaWatch</div><div class="brand-tagline">MEDICINE INVENTORY, MADE CLEAR</div></div></div>',
-    unsafe_allow_html=True,
-)
-st.sidebar.markdown('<div class="sidebar-kicker">WORKSPACE</div>', unsafe_allow_html=True)
-page = st.sidebar.radio("Navigation", NAV_ITEMS, format_func=lambda item: NAV_LABELS[item], label_visibility="collapsed", key="navigation")
-st.sidebar.markdown('<div class="sidebar-kicker">SESSION</div>', unsafe_allow_html=True)
-username = st.sidebar.text_input("Demo operator", "Administrator", label_visibility="collapsed", placeholder="Operator name")
-st.sidebar.markdown(
-    '<div class="sidebar-foot">DEMO ENVIRONMENT<br>Sample records are provided for academic demonstration. '
-    'Do not enter real patient or confidential facility data.</div>',
-    unsafe_allow_html=True,
-)
+# Compact top navigation. Core areas stay visible; supporting pages are under More.
+NAV_ITEMS = ["Overview", "Medicine catalogue", "Suppliers", "Batch inventory", "Receive stock", "Issue stock (FEFO)", "Expiry & stock alerts", "Reports", "Audit trail"]
+if "navigation" not in st.session_state or st.session_state["navigation"] not in NAV_ITEMS:
+    st.session_state["navigation"] = "Overview"
+def select_navigation(item):
+    st.session_state["navigation"] = item
+username = "Administrator"  # demo operator; not an authenticated account
+navcols = st.columns([2.35, .8, .9, .9, .85, .9, 1.15], vertical_alignment="center")
+with navcols[0]:
+    st.markdown('<div style="display:flex;align-items:center;gap:11px;padding:3px 0"><div class="brandmark">✚</div><div><div class="brandtitle">DdagalaWatch</div><div class="brandcaption">Drug expiry &amp; inventory</div></div></div>', unsafe_allow_html=True)
+nav_map = [(1,"Overview"),(2,"Batch inventory"),(3,"Expiry & stock alerts"),(4,"Audit trail"),(5,"Receive stock")]
+for idx, target in nav_map:
+    label = {"Overview":"Overview","Batch inventory":"Inventory","Expiry & stock alerts":"Disposal","Audit trail":"Activity","Receive stock":"+ Add stock"}[target]
+    with navcols[idx]:
+        if st.button(label, key=f"top_{target}", type="primary" if st.session_state["navigation"]==target else "secondary", use_container_width=True):
+            select_navigation(target)
+with navcols[6]:
+    extras = ["More tools"] + [x for x in NAV_ITEMS if x not in ["Overview","Batch inventory","Expiry & stock alerts","Audit trail","Receive stock"]]
+    choice = st.selectbox("More tools", extras, label_visibility="collapsed", key="top_more")
+    if choice != "More tools":
+        st.session_state["navigation"] = choice
+page = st.session_state["navigation"]
 
 # Load current data once for the selected page.
 inv = inventory_df()
@@ -410,61 +254,66 @@ quarantined_units = int(inv.loc[inv["status"].isin(["Quarantined", "Recalled"]),
 
 # ------------------------------- OVERVIEW ----------------------------------
 if page == "Overview":
-    page_header("DdagalaWatch", "A clear view of medicine stock, batch expiry and inventory activity.", "INVENTORY OVERVIEW")
-    section_title("At a glance", "Key figures from the medicine inventory currently recorded in the system.")
-    cols = st.columns(4, gap="medium")
-    with cols[0]: kpi_card("REGISTERED MEDICINES", f"{len(meds):,}", "Items in the medicine catalogue", "#28766E")
-    with cols[1]: kpi_card("TOTAL RECORDED UNITS", f"{all_units:,}", "Across all recorded batches", "#6F8CBA")
-    with cols[2]: kpi_card("UNITS NEAR EXPIRY", f"{near_units:,}", "Expiry within the next 90 days", "#C78B36")
-    with cols[3]: kpi_card("EXPIRED UNITS", f"{expired_units:,}", "Must not be issued", "#C85D59")
+    st.markdown('<div class="hero"><div class="eyebrow">INVENTORY OVERVIEW</div><div class="hero-title">DdagalaWatch</div><div class="hero-sub">A clear view of medicine stock, batch expiry and inventory activity.</div></div>', unsafe_allow_html=True)
+    expired_batches = int((inv["days_to_expiry"] < 0).sum()) if not inv.empty else 0
+    near_batches = int(inv["days_to_expiry"].between(0, 90).sum()) if not inv.empty else 0
+    low_count = 0
+    if not meds.empty:
+        usable_now = inv[(inv["status"] == "Usable") & (inv["days_to_expiry"] >= 0)] if not inv.empty else inv
+        bal_now = usable_now.groupby("code")["quantity"].sum() if not usable_now.empty else pd.Series(dtype="int64")
+        low_count = sum(int(bal_now.get(r.code, 0)) <= int(r.reorder_level) for r in meds.itertuples())
+    usable_units = int(inv.loc[(inv["status"] == "Usable") & (inv["days_to_expiry"] >= 0), "quantity"].sum()) if not inv.empty else 0
+    risk_units = expired_units + near_units + quarantined_units
+    if expired_batches:
+        st.markdown(f'<div class="alert-banner">{expired_batches} expired batch(es) still recorded. Remove them from usable stock and process them through the disposal procedure.</div>', unsafe_allow_html=True)
+    metric_cols = st.columns(6, gap="small")
+    metrics = [
+        (f"{len(inv):,}","Batches tracked","#173E35","Recorded batches"),
+        (f"{expired_batches:,}","Expired batches","#B92820","Past expiry date"),
+        (f"{near_batches:,}","Expiring within 90 days","#B97821","Needs attention"),
+        (f"{low_count:,}","Low stock","#C78B36","At/below reorder level"),
+        (f"{usable_units:,}","Usable stock units","#173E35","Eligible for issue"),
+        (f"{risk_units:,}","Units needing action","#B92820","Expired, near expiry or restricted"),
+    ]
+    for col, (value,label,color,note) in zip(metric_cols, metrics):
+        with col: kpi_card(label, value, note, color)
 
-    if expired_units:
-        st.warning(f"Expiry control: {expired_units:,} units are recorded in expired batches. Keep these out of usable stock and follow the facility's approved quarantine and disposal process.")
-    if quarantined_units:
-        st.info(f"{quarantined_units:,} units are marked quarantined or recalled and are excluded from FEFO issue allocation.")
-
-    left, right = st.columns([1.25, 1], gap="large")
+    left, right = st.columns([1.35, .95], gap="medium")
     with left:
         with st.container(border=True):
-            section_title("Expiry watch", "Batches requiring attention appear first.")
+            section_title("Expiry timeline", "Units expiring per month, over the next 12 months.")
             if not inv.empty:
-                watch = inv[inv["days_to_expiry"] <= 90].copy().sort_values("days_to_expiry")
-                watch = watch[["name", "batch_no", "expiry_date_display", "days_to_expiry", "quantity", "location", "expiry_status"]]
-                watch.columns = ["Medicine", "Batch", "Expiry date", "Days left", "Units", "Location", "Expiry status"]
-                table_or_empty(watch, "No batches are within the 90-day expiry warning window.", height=300)
+                today = date.today()
+                month_starts = pd.date_range(today.replace(day=1), periods=12, freq="MS")
+                future = inv[inv["days_to_expiry"] >= 0].copy()
+                future["month"] = pd.to_datetime(future["expiry_date"]).dt.to_period("M").dt.to_timestamp()
+                monthly = future.groupby("month")["quantity"].sum().reindex(month_starts, fill_value=0)
+                chart = pd.DataFrame({"Month": [d.strftime("%b %y") for d in month_starts], "Units expiring": monthly.values}).set_index("Month")
+                st.bar_chart(chart, color="#16483E", height=300)
             else:
-                st.info("No batches have been recorded yet.")
+                st.info("Expiry timeline will appear after batches are recorded.")
     with right:
         with st.container(border=True):
-            section_title("Stock by medicine", "Recorded units across all batches.")
+            section_title("Act first", "Batches with the nearest expiry dates.")
             if not inv.empty:
-                summary = inv.groupby("name", as_index=False)["quantity"].sum().sort_values("quantity", ascending=False)
-                st.bar_chart(summary.set_index("name"), height=300)
+                soon = inv[inv["status"].isin(["Usable","Quarantined","Recalled"])].sort_values("days_to_expiry").head(7)
+                for r in soon.itertuples():
+                    d = int(r.days_to_expiry)
+                    tag = f"{abs(d)} days ago" if d < 0 else f"in {d} days"
+                    cls = "pill-red" if d <= 0 else ("pill-amber" if d <= 30 else "pill-green")
+                    st.markdown(f'<div class="expiry-row"><div><div class="expiry-name">{r.name}</div><div class="expiry-meta">{r.batch_no} · {int(r.quantity):,} {r.unit}</div></div><span class="pill {cls}">{tag}</span></div>', unsafe_allow_html=True)
             else:
-                st.info("Stock levels will appear here after batches are recorded.")
-
-    bottom_left, bottom_right = st.columns([1, 1], gap="large")
-    with bottom_left:
-        with st.container(border=True):
-            section_title("Low-stock watch", "Medicines at or below their reorder level.")
-            if not meds.empty:
-                usable = inv[(inv["status"] == "Usable") & (inv["days_to_expiry"] >= 0)] if not inv.empty else inv
-                balances = usable.groupby("code", as_index=False)["quantity"].sum() if not usable.empty else pd.DataFrame(columns=["code", "quantity"])
-                low = meds[["code", "name", "unit", "reorder_level"]].merge(balances, on="code", how="left").fillna({"quantity": 0})
-                low = low[low["quantity"] <= low["reorder_level"]].copy()
-                low.columns = ["Code", "Medicine", "Unit", "Reorder level", "Usable units"]
-                table_or_empty(low, "No medicines are currently at or below their reorder levels.", height=220)
-            else:
-                st.info("Register medicines to monitor reorder levels.")
-    with bottom_right:
-        with st.container(border=True):
-            section_title("How DdagalaWatch helps", "The core controls built into this prototype.")
-            st.markdown("""
-            - **Batch-level tracking** — record expiry date, quantity and storage location.
-            - **Expiry alerts** — identify expired stock and batches approaching expiry.
-            - **FEFO issuing** — allocate the earliest-expiring eligible stock first.
-            - **Movement history** — retain receipts, issues and key audit events.
-            """)
+                st.info("No batches recorded yet.")
+    with st.container(border=True):
+        alert_days_col, low_col, reload_col = st.columns([1.15, 1.1, .9], vertical_alignment="center")
+        with alert_days_col:
+            alert_days = st.number_input("Alert me when stock expires within (days)", min_value=1, max_value=365, value=90, key="overview_alert_days")
+        with low_col:
+            low_threshold = st.number_input("Low stock below (units)", min_value=0, max_value=1000000, value=50, key="overview_low_threshold")
+        with reload_col:
+            st.markdown("<div style='height:26px'></div>", unsafe_allow_html=True)
+            if st.button("Reload sample data", key="reload_samples"):
+                st.rerun()
 
 # ---------------------------- MEDICINES ------------------------------------
 elif page == "Medicine catalogue":
