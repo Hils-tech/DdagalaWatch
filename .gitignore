@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.venv/
+ddagalawatch.db
+.streamlit/secrets.toml
